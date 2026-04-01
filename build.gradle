@@ -1,0 +1,31 @@
+plugins {
+    // THIS is the magic line that makes "implementation" work
+    id 'java' 
+    id 'application' // Required to tell Gradle this is a runnable program
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.ow2.asm:asm:9.9.1'
+    implementation 'org.ow2.asm:asm-util:9.9.1'
+}
+
+jar {
+    // Force the output name to be app.jar
+    archiveFileName = 'app.jar'
+    
+    // Tell Java where the main method is
+    manifest {
+        attributes(
+            'Main-Class': 'me.game.TargetApp' 
+        )
+    }
+}
+
+tasks.register('runInjector', JavaExec) {
+    mainClass = 'me.client.Injector'
+    classpath = sourceSets.main.runtimeClasspath
+}

@@ -1,0 +1,14 @@
+# Gradle cache and status files
+.gradle/
+build/
+
+# IDE specific files (IntelliJ / Eclipse)
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# OS specific files
+.DS_Store
+Thumbs.db
